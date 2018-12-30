@@ -1170,7 +1170,7 @@ Syntax:
 ```
 VERSION
 ```
-Returns the version of specified component.
+Returns the version of CasparCG Server.
 
 Examples:
 ```
