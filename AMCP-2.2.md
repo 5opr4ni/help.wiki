@@ -76,7 +76,7 @@
     - [TLS](#tls)
     - [VERSION](#version)
     - [INFO](#info)
-    - [INFO](#info-Channel)
+    - [INFO](#info)
     - [DIAG](#diag)
     - [BYE](#bye)
     - [KILL](#kill)
