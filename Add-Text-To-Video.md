@@ -1,6 +1,6 @@
-### To add text to video in CasparCG 2.2. 
+### To add text to video in CasparCG 2.2.0 
 
-You find CasparCG 2.2 prebuilt here, [Builds ](http://builds.casparcg.com/)(under server/master)
+You find CasparCG 2.2 latest stable prebuilt here, [Builds ](http://builds.casparcg.com/)(under CasparCG Server/2.2.x)
 
 To try this sample, you first have to place the font you want to use, for this example i have placed the [Hack Font](https://sourcefoundry.org/hack/) in the CasparCG fontdirectory, after that, run this command with your file.
 In this case my fontdirectory is c:\caspar\\_FONT\  in the code written like this. `c\\\\:/caspar/_FONT/`
