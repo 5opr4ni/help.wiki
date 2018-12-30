@@ -9,5 +9,5 @@ In this case my fontdirectory is c:\caspar\\_FONT\  in the code written like thi
 PLAY 1-10 yourfilehere vf "drawtext=fontfile=c\\\\:/caspar/_FONT/Hack-Regular.ttf: text='pts\\:%{pts \\: hms} frame\\:%{n} type\\:%{pict_type}': x=30: y=55: fontsize=60: fontcolor=white: shadowx=2: shadowy=2: alpha=0.7"
 ```
 
-![](images/timecode.png "Image with TimeCode")
+![](images/Add-Text-To-Video-timecode.png "Image with TimeCode")
 
