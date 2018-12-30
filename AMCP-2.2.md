@@ -76,18 +76,8 @@
     - [TLS](#tls)
     - [VERSION](#version)
     - [INFO](#info)
-    - [INFO](#info)
-    - [INFO TEMPLATE](#info-template)
-    - [INFO CONFIG](#info-config)
-    - [INFO PATHS](#info-paths)
-    - [INFO SYSTEM](#info-system)
-    - [INFO SERVER](#info-server)
-    - [INFO QUEUES](#info-queues)
-    - [INFO THREADS](#info-threads)
-    - [INFO DELAY](#info-delay)
+    - [INFO](#info-Channel)
     - [DIAG](#diag)
-    - [GL INFO](#gl-info)
-    - [GL GC](#gl-gc)
     - [BYE](#bye)
     - [KILL](#kill)
     - [RESTART](#restart)
@@ -1209,75 +1199,105 @@ INFO
 Retrieves a list of the available channels.
 ```
 >> INFO
-<< 200 INFO OK
-<< 1 720p5000 PLAYING
-<< 2 PAL PLAYING
+<< #200 INFO OK
+<< 1 1080i5000 PLAYING
+<< 2 1080i5000 PLAYING
+<< 3 1080i5000 PLAYING
 ```
 
 ## INFO
 Syntax:
 ```
-INFO [video_channel:int]{-[layer:int]}
+INFO [video_channel:int]
 ```
-Get information about a channel or a specific layer on a channel.
+Get information about a channel.
 
-If layer is ommitted information about the whole channel is returned.
+***Sample**: With a videofile called Play_Time, and the in-point set to frame 15340 and a length of 5125 frames on channel one*
+```
+play 1-10 PLAY_TIME SEEK 15340 LENGTH 125125
 
-## INFO TEMPLATE
-Syntax:
 ```
-INFO TEMPLATE [template:string]
+After the clip has started the info-command is called for channel one.
 ```
-Gets information about the specified template.
+INFO 1
+```
 
-## INFO CONFIG
-Syntax:
+First it returns a `#201 INFO OK` after that comes an XML with everything that is going on in channel one.
+```XML
+<?xml version="1.0" encoding="utf-8"?>
+<channel>
+   <framerate>50</framerate>
+   <framerate>1</framerate>
+   <mixer>
+      <audio>
+         <volume>115775648</volume>
+         <volume>97853664</volume>
+         <volume>53128900</volume>
+         <volume>44045544</volume>
+         <volume>0</volume>
+         <volume>0</volume>
+         <volume>0</volume>
+         <volume>0</volume>
+      </audio>
+   </mixer>
+   <stage>
+      <layer>
+         <layer_10>
+            <background>
+               <producer>empty</producer>
+            </background>
+            <foreground>
+               <file>
+                  <clip>306.80000000000001</clip>
+                  <clip>2502.5</clip>
+                  <name>PLAY_TIME.m4v</name>
+                  <path>c:/caspar/_MEDIA/Play_Time.m4v</path>
+                  <streams>
+                     <file>
+                        <streams_0>
+                           <fps>25</fps>
+                           <fps>1</fps>
+                        </streams_0>
+                        <streams_1>
+                           <fps>0</fps>
+                           <fps>0</fps>
+                        </streams_1>
+                        <streams_2>
+                           <fps>0</fps>
+                           <fps>0</fps>
+                        </streams_2>
+                        <streams_3>
+                           <fps>90000</fps>
+                           <fps>1</fps>
+                        </streams_3>
+                     </file>
+                  </streams>
+                  <time>1004.36</time>
+                  <time>7147.2799999999997</time>
+               </file>
+               <loop>false</loop>
+               <paused>false</paused>
+               <producer>ffmpeg</producer>
+            </foreground>
+         </layer_10>
+      </layer>
+   </stage>
+</channel>
 ```
-INFO CONFIG
-```
-Gets the contents of the configuration used.
 
-## INFO PATHS
-Syntax:
-```
-INFO PATHS
-```
-Gets information about the paths used.
+**_Worth noting:_**
 
-## INFO SYSTEM
-Syntax:
-```
-INFO SYSTEM
-```
-Gets system information like OS, CPU and library version numbers.
+The first `<clip>` node shows the `SEEK`-time (In point) in seconds, not frames.
 
-## INFO SERVER
-Syntax:
-```
-INFO SERVER
-```
-Gets detailed information about all channels.
+The second `<clip>` node shows the length of the segment (Out-point) set with the `LENGTH` parameter in seconds, if set, else it shows the complete clip (file) time.
 
-## INFO QUEUES
-Syntax:
-```
-INFO QUEUES
-```
-Gets detailed information about all AMCP Command Queues.
+The first `<time>` node shows the current time palying in seconds.
 
-## INFO THREADS
-Syntax:
-```
-INFO THREADS
-```
-Lists all known threads in the server.
+The second `<time>` shows the complete clip time.
 
-## INFO DELAY
-Syntax:
-```
-INFO [video_channel:int]{-[layer:int]} DELAY
-```
-Get the current delay on the specified channel or layer.
+This data is also sent trough OSC via UDP from the server, this gives you the possibility to monitor a channel and build a timeline with in and out points. Then it is easy to do stuf like this.
+![OSC Visual](images/AMCP_osc_data_visual.png "Visualisation of OSC")
+
 
 ## DIAG
 Syntax:
@@ -1285,20 +1305,6 @@ Syntax:
 DIAG
 ```
 Opens the Diagnostics Window.
-
-## GL INFO
-Syntax:
-```
-GL INFO
-```
-Retrieves information about the allocated and pooled OpenGL resources.
-
-## GL GC
-Syntax:
-```
-GL GC
-```
-Releases all the pooled OpenGL resources. May cause a pause on all video channels.
 
 ## BYE
 Syntax:
