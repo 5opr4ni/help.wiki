@@ -1212,7 +1212,7 @@ INFO [video_channel:int]
 ```
 Get information about a channel.
 
-***Sample**: With a videofile called Play_Time, and the in-point set to frame 15340 and a length of 5125 frames on channel one*
+***Sample**: With a videofile called Play_Time, and the in-point set to frame 15340 and a length of 125125 frames on channel one*
 ```
 play 1-10 PLAY_TIME SEEK 15340 LENGTH 125125
 
