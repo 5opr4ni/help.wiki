@@ -1,4 +1,4 @@
-### To add text to video in CasparCG 2.2.0 
+## To add text to video in CasparCG 2.2.0 
 
 You find CasparCG 2.2 latest stable prebuilt here, [Builds ](http://builds.casparcg.com/)(under CasparCG Server/2.2.x)
 
