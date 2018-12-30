@@ -1168,27 +1168,15 @@ if the optional sub_directory is specified only the template files in that sub d
 ## VERSION
 Syntax:
 ```
-VERSION {[component:string]}
+VERSION
 ```
 Returns the version of specified component.
 
 Examples:
 ```
 >> VERSION
-<< 201 VERSION OK
-<< 2.1.0.f207a33 STABLE
->> VERSION SERVER
-<< 201 VERSION OK
-<< 2.1.0.f207a33 STABLE
->> VERSION FLASH
-<< 201 VERSION OK
-<< 11.8.800.94
->> VERSION TEMPLATEHOST
-<< 201 VERSION OK
-<< unknown
->> VERSION CEF
-<< 201 VERSION OK
-<< 3.1750.1805
+<< #201 VERSION OK
+<< 2.2.0 66a9e3e2 Stable
 ```
 
 ## INFO
